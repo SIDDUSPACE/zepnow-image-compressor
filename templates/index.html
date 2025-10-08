@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zepnow - Modern Image Compressor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">🌀 <span>Zepnow</span></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" title="Toggle theme">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Flash Message Console -->
+    <div class="console" id="console">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Compressor Section -->
+    <div class="container">
+        <h1>Compress Your Image</h1>
+        <form action="/compress" method="post" enctype="multipart/form-data">
+            <label>Select Image:</label>
+            <input type="file" name="image" accept="image/png, image/jpeg" required>
+
+            <label>Output Format:</label>
+            <select name="format">
+                <option value="JPEG">JPG</option>
+                <option value="PNG">PNG</option>
+            </select>
+
+            <label>Target Size (KB):</label>
+            <input type="number" name="size" value="200" min="10" max="5000">
+
+            <button type="submit">Compress & Download</button>
+        </form>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const toggle = document.getElementById("theme-toggle");
+        const body = document.body;
+
+        toggle.addEventListener("click", () => {
+            body.classList.toggle("light-mode");
+            if (body.classList.contains("light-mode")) {
+                toggle.textContent = "☀️";
+                localStorage.setItem("theme", "light");
+            } else {
+                toggle.textContent = "🌙";
+                localStorage.setItem("theme", "dark");
+            }
+        });
+
+        // Keep theme persistent
+        if (localStorage.getItem("theme") === "light") {
+            body.classList.add("light-mode");
+            toggle.textContent = "☀️";
+        }
+    </script>
+</body>
+</html>
