@@ -23,4 +23,3 @@ It allows users to upload images (JPG or PNG), set their **desired target size**
 
 ---
 
-## 📂 Folder Structure
